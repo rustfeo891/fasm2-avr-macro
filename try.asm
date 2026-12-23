@@ -28,3 +28,16 @@ avr_swap r2
 avr_brid 10
 avr_brge 20
 avr_push r2
+avr_andi r16,10
+avr_cbr r16,10
+avr_rol r16
+avr_lsl r2
+avr_clr r17
+avr_sub r2,r16
+avr_sbc r2,r16
+avr_or  r2,r16
+avr_bclr 2
+avr_bset 2
+avr_mulsu r16,r23
+avr_fmuls r16,r23
+avr_sts 23,r17

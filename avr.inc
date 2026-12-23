@@ -108,12 +108,14 @@ macro avr_sez
    dw 9418h
 end macro
 
+;1001 0100 1SSS 1000   bclr    S
 macro avr_bclr s
    dw ((9h shl 12) or (4h shl 8) or (((s and 7) shl 4) or 128) or 8)
 end macro
 
+;1001 0100 0SSS 1000   bset    S
 macro avr_bset s
-   dw ((9h shl 12) or (4h shl 8) or ((s and 7) shl 4) or 4)
+   dw ((9h shl 12) or (4h shl 8) or ((s and 7) shl 4) or 8)
 end macro
 
 macro avr_icall
@@ -319,15 +321,15 @@ end macro
 ;0111 KKKK dddd KKKK   andi    d,M
 macro avr_andi d,k
    if d>=16 & d<=31 & k>=0 & k<=255
-      dw ( (7 shl 12) or ((k and f0h) shl 4) or ((d-16) shl 4) or (k and 0fh) )
+      dw ( (7 shl 12) or ((k and 0f0h) shl 4) or ((d-16) shl 4) or (k and 0fh) )
    else
       display "invalid register"
    end if
 end macro
 
 ;(Equivalent to ANDI Rd,(0xFF - K)
-macro avr_cbr d
-   avr_andi d,(ffh-k)
+macro avr_cbr d,k
+   avr_andi d,(0ffh-k)
 end macro
 
 ;1110 KKKK dddd KKKK   ldi     d,M
