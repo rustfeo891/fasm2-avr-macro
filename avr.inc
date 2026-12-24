@@ -314,8 +314,8 @@ macro avr_rol d
    avr_adc d,d
 end macro
 
-macro tst d
-   and d,d
+macro avr_tst d
+   avr_and d,d
 end macro
 
 ;0111 KKKK dddd KKKK   andi    d,M
@@ -349,7 +349,7 @@ end macro
 ;0110 KKKK dddd KKKK   ori     d,M
 macro avr_ori d,k
    if d>=16 & d<=31 & k>=0 & k<=255
-     dw ( (6h shl 12) or ((k and f0h) shl 4) or ((d-16) shl 4) or (k and 0fh))
+     dw ( (6h shl 12) or ((k and 0f0h) shl 4) or ((d-16) shl 4) or (k and 0fh))
    else
       display "invalid register"
    end if
@@ -364,7 +364,7 @@ end macro
 ;0011 KKKK dddd KKKK   cpi     d,M
 macro avr_cpi d,k
    if d>=16 & d<=31 & k>=0 & k<=255
-     dw ( (3h shl 12) or ((k and f0h) shl 4) or ((d-16) shl 4) or (k and 0fh))
+     dw ( (3h shl 12) or ((k and 0f0h) shl 4) or ((d-16) shl 4) or (k and 0fh))
    else
       display "invalid register"
    end if
@@ -373,7 +373,7 @@ end macro
 ;0100KKKKddddKKKK   sbci    d,M
 macro avr_sbci d,k
    if d>=16 & d<=31 & k>=0 & k<=255
-     dw ( (4h shl 12) or ((k and f0h) shl 4) or ((d-16) shl 4) or (k and 0fh))
+     dw ( (4h shl 12) or ((k and 0f0h) shl 4) or ((d-16) shl 4) or (k and 0fh))
    else
       display "invalid register"
    end if
@@ -382,7 +382,7 @@ end macro
 ;0101 KKKK dddd KKKK   subi    d,M
 macro avr_subi d,k
    if d>=16 & d<=31 & k>=0 & k<=255
-     dw ( (5h shl 12) or ((k and f0h) shl 4) or ((d-16) shl 4) or (k and 0fh))
+     dw ( (5h shl 12) or ((k and 0f0h) shl 4) or ((d-16) shl 4) or (k and 0fh))
    else
       display "invalid register"
    end if
@@ -633,7 +633,7 @@ end macro
 
 ;100_1010 rrrrr 1010   dec     r
 macro avr_dec r
-   avr_5r 4ah,r,ah
+   avr_5r 4ah,r,0ah
 end macro
 
 ;100_1010 rrrrr 0011   inc     r
